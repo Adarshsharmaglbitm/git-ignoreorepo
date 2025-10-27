@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a2a;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .message {
+            text-align: center;
+            z-index: 10;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ff9933, 0 0 20px #ff9933, 0 0 30px #ff9933;
+            animation: glow 2s infinite alternate;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #ffcc00;
+            margin-bottom: 30px;
+        }
+
+        .diyas-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+            z-index: 5;
+        }
+
+        .diya {
+            position: relative;
+            width: 80px;
+            height: 100px;
+        }
+
+        .diya-body {
+            position: absolute;
+            bottom: 0;
+            width: 80px;
+            height: 40px;
+            background: linear-gradient(to right, #b8860b, #daa520, #b8860b);
+            border-radius: 0 0 40px 40px;
+            box-shadow: 0 0 10px rgba(218, 165, 32, 0.7);
+        }
+
+        .diya-neck {
+            position: absolute;
+            bottom: 40px;
+            left: 30px;
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(to right, #8b6914, #daa520, #8b6914);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .flame {
+            position: absolute;
+            bottom: 70px;
+            left: 35px;
+            width: 10px;
+            height: 30px;
+            background: linear-gradient(to top, #ff4500, #ffa500, #ffff00);
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 20px #ff4500, 0 0 40px #ffa500;
+            animation: flicker 0.5s infinite alternate;
+            z-index: 2;
+        }
+
+        .spark {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #ffcc00;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px currentColor;
+            animation: firework 3s infinite;
+        }
+
+        .rangoli {
+            position: absolute;
+            bottom: 20px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, transparent 30%, #ff9933 70%);
+            opacity: 0.2;
+            border-radius: 50%;
+            animation: rotate 20s infinite linear;
+        }
+
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 10px #ff9933, 0 0 20px #ff9933, 0 0 30px #ff9933;
+            }
+            100% {
+                text-shadow: 0 0 20px #ff4500, 0 0 30px #ff4500, 0 0 40px #ff4500;
+            }
+        }
+
+        @keyframes flicker {
+            0% {
+                transform: scaleY(1) translateX(0);
+                opacity: 0.9;
+            }
+            25% {
+                transform: scaleY(1.1) translateX(-1px);
+                opacity: 1;
+            }
+            50% {
+                transform: scaleY(0.9) translateX(1px);
+                opacity: 0.8;
+            }
+            75% {
+                transform: scaleY(1.05) translateX(-1px);
+                opacity: 0.95;
+            }
+            100% {
+                transform: scaleY(1) translateX(0);
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-50px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes firework {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="message">
+            <h1>Happy Diwali</h1>
+            <h2>May the festival of lights brighten your life</h2>
+        </div>
+        <div class="diyas-container">
+            <div class="diya">
+                <div class="diya-body"></div>
+                <div class="diya-neck"></div>
+                <div class="flame"></div>
+            </div>
+            <div class="diya">
+                <div class="diya-body"></div>
+                <div class="diya-neck"></div>
+                <div class="flame"></div>
+            </div>
+            <div class="diya">
+                <div class="diya-body"></div>
+                <div class="diya-neck"></div>
+                <div class="flame"></div>
+            </div>
+        </div>
+        <div class="rangoli"></div>
+    </div>
+
+    <script>
+        // Create sparks for diyas
+        document.querySelectorAll('.diya').forEach(diya => {
+            for (let i = 0; i < 8; i++) {
+                const spark = document.createElement('div');
+                spark.classList.add('spark');
+                spark.classList.add('star')
+                // Random position around the flame
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 15 + Math.random() * 10;
+                const left = 35 + Math.cos(angle) * distance;
+                const bottom = 70 + Math.sin(angle) * distance;
+                
+                spark.style.left = `${left}px`;
+                spark.style.bottom = `${bottom}px`;
+                spark.style.animationDelay = `${Math.random() * 2}s`;
+                
+                diya.appendChild(spark);
+            }
+        });
+
+        // Create fireworks
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.classList.add('firework');
+            
+            // Random position
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            
+            firework.style.left = `${x}px`;
+            firework.style.top = `${y}px`;
+            
+            // Random color
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            firework.style.backgroundColor = color;
+            
+            // Random movement
+            const tx = (Math.random() - 0.5) * 200;
+            const ty = (Math.random() - 0.5) * 200;
+            firework.style.setProperty('--tx', `${tx}px`);
+            firework.style.setProperty('--ty', `${ty}px`);
+            
+            document.body.appendChild(firework);
+            
+            // Remove after animation completes
+            setTimeout(() => {
+                firework.remove();
+            }, 3000);
+        }
+
+        // Create multiple fireworks
+        setInterval(createFirework, 500);
+        
+        // Create initial batch of fireworks
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createFirework, i * 100);
+        }
+    </script>
+</body>
+</html>
